@@ -1,39 +1,43 @@
+const asyncHandler = require("express-async-handler");
 const Product = require("../models/productModel");
 
 // Create Product
-const createProduct = async (req, res) => {
-  try {
-    const product = await Product.create(req.body);
-    res.status(201).json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+const createProduct = asyncHandler(async (req, res) => {
+  const product = await Product.create(req.body);
+  res.status(201).json(product);
+});
 
-// Get All Products (WITH POPULATE)
-const getProducts = async (req, res) => {
-  try {
-    const products = await Product.find().populate("category", "name");
-    res.status(200).json(products);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+// Get All Products (WITH FILTERING + POPULATE)
+const getProducts = asyncHandler(async (req, res) => {
+  const filter = {};
+
+  if (req.query.category) {
+    filter.category = req.query.category;
   }
-};
+
+  if (req.query.price) {
+    filter.price = { $lte: req.query.price };
+  }
+
+  const products = await Product.find(filter).populate("category", "name");
+
+  res.status(200).json(products);
+});
 
 // Get One Product (WITH POPULATE)
-const getProduct = async (req, res) => {
-  try {
-    const product = await Product.findById(req.params.id).populate("category", "name");
+const getProduct = asyncHandler(async (req, res) => {
+  const product = await Product.findById(req.params.id).populate(
+    "category",
+    "name"
+  );
 
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    res.status(200).json(product);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  if (!product) {
+    res.status(404);
+    throw new Error("Product not found");
   }
-};
+
+  res.status(200).json(product);
+});
 
 module.exports = {
   createProduct,

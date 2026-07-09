@@ -3,6 +3,8 @@ console.log("APP LOADED");
 const express = require("express");
 require("dotenv").config();
 
+const errorHandler = require("./middleware/errorMiddleware");
+
 const app = express();
 
 app.use(express.json());
@@ -27,5 +29,8 @@ app.use("/api/orders", orderRoutes);
 app.get("/", (req, res) => {
   res.send("API is working");
 });
+
+// Global Error Handler
+app.use(errorHandler);
 
 module.exports = app;

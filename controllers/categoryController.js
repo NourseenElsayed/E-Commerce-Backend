@@ -1,72 +1,57 @@
+const asyncHandler = require("express-async-handler");
 const Category = require("../models/categoryModel");
+
 // Create Category
-const createCategory = async (req, res) => {
-  try {
-    const category = await Category.create(req.body);
-    res.status(201).json(category);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+const createCategory = asyncHandler(async (req, res) => {
+  const category = await Category.create(req.body);
+  res.status(201).json(category);
+});
 
 // Get All Categories
-const getCategories = async (req, res) => {
-  try {
-    const categories = await Category.find();
-    res.status(200).json(categories);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
+const getCategories = asyncHandler(async (req, res) => {
+  const categories = await Category.find();
+  res.status(200).json(categories);
+});
 
 // Get Category By ID
-const getCategory = async (req, res) => {
-  try {
-    const category = await Category.findById(req.params.id);
+const getCategory = asyncHandler(async (req, res) => {
+  const category = await Category.findById(req.params.id);
 
-    if (!category) {
-      return res.status(404).json({ message: "Category not found" });
-    }
-
-    res.status(200).json(category);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  if (!category) {
+    res.status(404);
+    throw new Error("Category not found");
   }
-};
+
+  res.status(200).json(category);
+});
 
 // Update Category
-const updateCategory = async (req, res) => {
-  try {
-    const category = await Category.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+const updateCategory = asyncHandler(async (req, res) => {
+  const category = await Category.findByIdAndUpdate(
+    req.params.id,
+    req.body,
+    { new: true }
+  );
 
-    if (!category) {
-      return res.status(404).json({ message: "Category not found" });
-    }
-
-    res.status(200).json(category);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  if (!category) {
+    res.status(404);
+    throw new Error("Category not found");
   }
-};
+
+  res.status(200).json(category);
+});
 
 // Delete Category
-const deleteCategory = async (req, res) => {
-  try {
-    const category = await Category.findByIdAndDelete(req.params.id);
+const deleteCategory = asyncHandler(async (req, res) => {
+  const category = await Category.findByIdAndDelete(req.params.id);
 
-    if (!category) {
-      return res.status(404).json({ message: "Category not found" });
-    }
-
-    res.status(200).json({ message: "Deleted successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+  if (!category) {
+    res.status(404);
+    throw new Error("Category not found");
   }
-};
+
+  res.status(200).json({ message: "Deleted successfully" });
+});
 
 module.exports = {
   createCategory,
