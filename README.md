@@ -3,28 +3,34 @@
 ## Project Description
 
 A RESTful E-Commerce Backend API built using Node.js, Express.js, and MongoDB.
+
 The project provides a complete backend system for managing categories, products, shopping carts, and customer orders following the MVC architecture.
+
+---
 
 ## Features
 
-* Categories Management (CRUD operations)
-* Products Management (CRUD operations)
-* Product filtering and searching
-* Product category population using MongoDB references
-* Shopping Cart management
-* Checkout and Order processing
-* Order status updates
-* MongoDB database integration
-* Input validation and error handling
+- Categories Management (CRUD operations)
+- Products Management (CRUD operations)
+- Product filtering by category and price
+- Product category population using MongoDB references
+- Shopping Cart management
+- Checkout and Order processing
+- Order status updates
+- MongoDB database integration
+- Input validation and error handling
+
+---
 
 ## Technologies Used
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
-* Postman
-* dotenv
+- Node.js
+- Express.js
+- Express Async Handler
+- MongoDB
+- Mongoose
+- Postman
+- dotenv
 
 ---
 
@@ -33,13 +39,13 @@ The project provides a complete backend system for managing categories, products
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/NourseenElsayed/E-Commerce-Backend.git
 ```
 
 Navigate to the project folder:
 
 ```bash
-cd project
+cd E-Commerce-Backend
 ```
 
 Install dependencies:
@@ -52,7 +58,7 @@ npm install
 
 # Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root:
 
 ```env
 PORT=3000
@@ -69,7 +75,13 @@ Start the server:
 npm start
 ```
 
-The API will run on:
+Run the seed script (optional):
+
+```bash
+node seed.js
+```
+
+The API runs on:
 
 ```text
 http://localhost:3000
@@ -81,102 +93,89 @@ http://localhost:3000
 
 ## Categories
 
-| Method | Endpoint            | Description        |
-| ------ | ------------------- | ------------------ |
-| POST   | /api/categories     | Create category    |
-| GET    | /api/categories     | Get all categories |
-| GET    | /api/categories/:id | Get category by ID |
-| PUT    | /api/categories/:id | Update category    |
-| DELETE | /api/categories/:id | Delete category    |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/categories | Create category |
+| GET | /api/categories | Get all categories |
+| GET | /api/categories/:id | Get category by ID |
+| PUT | /api/categories/:id | Update category |
+| DELETE | /api/categories/:id | Delete category |
 
 ---
 
 ## Products
 
-| Method | Endpoint          | Description       |
-| ------ | ----------------- | ----------------- |
-| POST   | /api/products     | Create product    |
-| GET    | /api/products     | Get all products  |
-| GET    | /api/products/:id | Get product by ID |
-| PUT    | /api/products/:id | Update product    |
-| DELETE | /api/products/:id | Delete product    |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/products | Create product |
+| GET | /api/products | Get all products |
+| GET | /api/products/:id | Get product by ID |
+| PUT | /api/products/:id | Update product |
+| DELETE | /api/products/:id | Delete product |
 
-### Product Filtering Examples
+### Product Filtering
 
 ```text
-GET /api/products?minPrice=100
-
-GET /api/products?maxPrice=500
-
 GET /api/products?category=categoryId
 
-GET /api/products?search=phone
+GET /api/products?price=500
 ```
 
 ---
 
 ## Cart
 
-| Method | Endpoint                   | Description         |
-| ------ | -------------------------- | ------------------- |
-| POST   | /api/cart                  | Add product to cart |
-| GET    | /api/cart/:user            | Get user cart       |
-| PUT    | /api/cart/:user/:productId | Update quantity     |
-| DELETE | /api/cart/:user/:productId | Remove item         |
-| DELETE | /api/cart/:user            | Clear cart          |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/cart | Add product to cart |
+| GET | /api/cart/:user | Get user cart |
+| PUT | /api/cart/:user/:productId | Update quantity |
+| DELETE | /api/cart/:user/:productId | Remove item |
+| DELETE | /api/cart/:user | Clear cart |
 
 ---
 
 ## Orders
 
-| Method | Endpoint             | Description            |
-| ------ | -------------------- | ---------------------- |
-| POST   | /api/orders/checkout | Create order from cart |
-| GET    | /api/orders          | Get all orders         |
-| GET    | /api/orders/:id      | Get order by ID        |
-| PUT    | /api/orders/:id      | Update order status    |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | /api/orders/checkout | Create order from cart |
+| GET | /api/orders | Get all orders |
+| GET | /api/orders/:id | Get order by ID |
+| PATCH | /api/orders/:id | Update order status |
+
+> **Note:** If you change the route in your code from `PATCH` to `PUT`, update this table accordingly.
 
 ---
 
 # Project Structure
 
 ```text
-src/
-│
-├── controllers/
-├── models/
-├── routes/
-├── middleware/
-├── config/
-├── utils/
-│
-├── app.js
-└── server.js
+controllers/
+models/
+routes/
+middleware/
+
+app.js
+server.js
+seed.js
+package.json
+README.md
 ```
 
 ---
 
-# Postman Collection
+# Postman
 
-The Postman collection for testing all API endpoints is included in this repository.
+This repository includes:
 
-File:
+- E-Commerce Backend API.postman_collection.json
+- Local.postman_environment.json
 
-```text
-E-Commerce Backend API.postman_collection.json
-```
-
-Import this file into Postman to test:
-
-* Categories APIs
-* Products APIs
-* Cart APIs
-* Orders APIs
+Import both files into Postman to test all API endpoints.
 
 ---
 
 # Repository
 
-GitHub Repository:
-
-<https://github.com/NourseenElsayed/E-Commerce-Backend.git>
+https://github.com/NourseenElsayed/E-Commerce-Backend

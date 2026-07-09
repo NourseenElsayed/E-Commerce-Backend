@@ -5,46 +5,68 @@ const Category = require("./models/categoryModel");
 const Product = require("./models/productModel");
 
 const seedDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI);
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
 
-        await Product.deleteMany();
-        await Category.deleteMany();
+    await Product.deleteMany();
+    await Category.deleteMany();
 
-        const category = await Category.create({
-            name: "Electronics",
-            description: "Electronic devices",
-        });
+    const categories = await Category.insertMany([
+      {
+        name: "Electronics",
+        description: "Electronic devices",
+      },
+      {
+        name: "Accessories",
+        description: "Computer accessories",
+      },
+      {
+        name: "Home Appliances",
+        description: "Electrical home appliances",
+      },
+    ]);
 
-        await Product.insertMany([
-            {
-                name: "Laptop",
-                price: 30000,
-                stock: 10,
-                category: category._id,
-            },
-            {
-                name: "Mouse",
-                price: 500,
-                stock: 50,
-                category: category._id,
-            },
-            {
-                name: "Keyboard",
-                price: 1200,
-                stock: 20,
-                category: category._id,
-            },
-        ]);
+    await Product.insertMany([
+      {
+        name: "Laptop",
+        price: 30000,
+        stock: 10,
+        category: categories[0]._id,
+      },
+      {
+        name: "Smartphone",
+        price: 15000,
+        stock: 15,
+        category: categories[0]._id,
+      },
+      {
+        name: "Mouse",
+        price: 500,
+        stock: 50,
+        category: categories[1]._id,
+      },
+      {
+        name: "Keyboard",
+        price: 1200,
+        stock: 20,
+        category: categories[1]._id,
+      },
+      {
+        name: "Microwave",
+        price: 8000,
+        stock: 5,
+        category: categories[2]._id,
+      },
+    ]);
 
-        console.log("Database Seeded Successfully");
+    console.log("Database Seeded Successfully");
 
-        process.exit(0);
-    } catch (error) {
-        console.log(error);
+    await mongoose.disconnect();
+  } catch (error) {
+    console.log(error);
 
-        process.exit(1);
-    }
+    await mongoose.disconnect();
+  }
 };
 
 seedDB();
