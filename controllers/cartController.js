@@ -52,6 +52,44 @@ const getCart = async (req, res) => {
   }
 };
 
+// Update Quantity
+const updateQuantity = async (req, res) => {
+  try {
+    const { quantity } = req.body;
+
+    const cart = await Cart.findOne({
+      user: req.params.user,
+    });
+
+    if (!cart) {
+      return res.status(404).json({
+        message: "Cart not found",
+      });
+    }
+
+    const item = cart.items.find(
+      (item) => item.product.toString() === req.params.productId
+    );
+
+    if (!item) {
+      return res.status(404).json({
+        message: "Product not found in cart",
+      });
+    }
+
+    item.quantity = quantity;
+
+    await cart.save();
+
+    res.status(200).json(cart);
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
 // Remove Item
 const removeItem = async (req, res) => {
   try {
@@ -74,7 +112,9 @@ const removeItem = async (req, res) => {
     res.status(200).json(cart);
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      message: error.message,
+    });
   }
 };
 
@@ -101,13 +141,16 @@ const clearCart = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    res.status(500).json({
+      message: error.message,
+    });
   }
 };
 
 module.exports = {
   addToCart,
   getCart,
+  updateQuantity,
   removeItem,
   clearCart,
 };
