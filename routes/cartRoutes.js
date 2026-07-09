@@ -9,17 +9,19 @@ const {
   clearCart,
 } = require("../controllers/cartController");
 
+// Add product to cart
 router.post("/", addToCart);
 
+// Get user's cart
 router.get("/:user", getCart);
 
-// تحديث كمية منتج
-router.patch("/:user/:productId", updateQuantity);
+// Update product quantity
+router.put("/:user/:productId", updateQuantity);
 
-// حذف منتج
+// Remove product from cart
 router.delete("/:user/:productId", removeItem);
 
-// تفريغ السلة
+// Clear cart
 router.delete("/:user", clearCart);
 
 module.exports = router;

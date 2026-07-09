@@ -1,61 +1,37 @@
 # E-Commerce Backend API
 
-## Description
+## Project Description
 
-A simple E-Commerce Backend API built with Node.js, Express, and MongoDB.
+A RESTful E-Commerce Backend API built using Node.js, Express.js, and MongoDB.
+The project provides a complete backend system for managing categories, products,
+shopping carts, and customer orders following the MVC architecture.
 
 ## Features
 
-- Categories CRUD
-- Products CRUD
-- Shopping Cart
-- Checkout Orders
-- MongoDB Database
+- Categories Management (CRUD operations)
+- Products Management (CRUD operations)
+- Product filtering and searching
+- Product category population using MongoDB references
+- Shopping Cart management
+- Checkout and Order processing
+- Order status updates
+- MongoDB database integration
+- Input validation and error handling
 
-## Installation
+## Technologies Used
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Postman
+- dotenv
+
+---
+
+# Installation
+
+Clone the repository:
 
 ```bash
-npm install
-```
-
-## Run Project
-
-```bash
-npm start
-```
-
-## Environment Variables
-
-Create a `.env` file:
-
-```env
-PORT=3000
-MONGO_URI=mongodb://127.0.0.1:27017/ecommerce
-```
-
-## API Endpoints
-
-### Categories
-
-- POST /api/categories
-- GET /api/categories
-- GET /api/categories/:id
-- PUT /api/categories/:id
-- DELETE /api/categories/:id
-
-### Products
-
-- POST /api/products
-- GET /api/products
-- GET /api/products/:id
-
-### Cart
-
-- POST /api/cart
-- GET /api/cart/:user
-- DELETE /api/cart/:user/:productId
-- DELETE /api/cart/:user
-
-### Orders
-
-- POST /api/orders/checkout
+git clone <repository-url>
